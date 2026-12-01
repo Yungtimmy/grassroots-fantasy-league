@@ -3,29 +3,15 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAuthUser } from "@/lib/auth";
-import { CinematicFooter } from "@/components/ui/motion-footer";
+import { CometMark } from "@/components/brand/comet-mark";
+import { HoloSwirl } from "@/components/brand/holo-swirl";
 
-const steps = [
-  {
-    number: "01",
-    title: "Register",
-    description: "Create an account and pick your university from the list set by GFL admins.",
-  },
-  {
-    number: "02",
-    title: "Pick your squad",
-    description: "Choose a starting 11 and 5 substitutes from real clubs, within budget.",
-  },
-  {
-    number: "03",
-    title: "Follow fixtures",
-    description: "Every gameweek's club vs club fixtures are published by admins with date and time.",
-  },
-  {
-    number: "04",
-    title: "Compete",
-    description: "Earn points from real performances and climb your university and national tables.",
-  },
+const cards = [
+  { src: "/landing/REPLACE-card-player-1.svg", name: "Striker", kit: "bg-[#e7f8c4]" },
+  { src: "/landing/REPLACE-card-player-2.svg", name: "Midfield", kit: "bg-[#d9f5ea]" },
+  { src: "/landing/REPLACE-card-player-3.svg", name: "Defence", kit: "bg-[#efe7ff]" },
+  { src: "/landing/REPLACE-card-player-4.svg", name: "Keeper", kit: "bg-[#f3ffe0]" },
+  { src: "/landing/REPLACE-card-player-1.svg", name: "Winger", kit: "bg-[#e7f8c4]" },
 ];
 
 export default async function HomePage() {
@@ -33,83 +19,76 @@ export default async function HomePage() {
   if (user) redirect("/dashboard");
 
   return (
-    <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative overflow-hidden bg-black min-h-screen flex items-center">
-        {/* Background Image - visible on left side */}
-        <div className="absolute inset-0">
-          <img 
-            src="/bg.jpg" 
-            alt="" 
-            className="h-full w-full object-cover object-left opacity-40"
-          />
-          {/* Dark overlay gradient - heavier on right, lighter on left */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-black/70 to-black/95" />
-          {/* Additional darkening from top and bottom */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/80" />
+    <div className="bg-white">
+      <section className="relative overflow-hidden">
+        <div className="relative h-[220px] sm:h-[280px] md:h-[340px]">
+          <div className="absolute inset-0 bg-gradient-to-r from-[#c6f432] via-[#7dce3a] to-[#14967a]" />
+          <div className="absolute inset-y-0 left-0 flex items-end pl-2 sm:pl-10 md:pl-16">
+            <img
+              src="/landing/REPLACE-hero-player-left.svg"
+              alt="Placeholder footballer in a green kit. Replace public/landing/REPLACE-hero-player-left.svg"
+              className="h-[92%] w-auto object-contain"
+            />
+            <img
+              src="/landing/REPLACE-hero-player-right.svg"
+              alt="Placeholder footballer in a green patterned kit. Replace public/landing/REPLACE-hero-player-right.svg"
+              className="-ml-8 h-[98%] w-auto object-contain sm:-ml-6"
+            />
+          </div>
+          <CometMark className="pointer-events-none absolute right-[-28%] top-1/2 h-[115%] w-auto -translate-y-1/2 text-white sm:right-[-18%] md:right-[-8%] md:h-[130%]" />
         </div>
+      </section>
 
-        <div className="relative mx-auto max-w-7xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8 lg:py-40">
-          <div className="mx-auto max-w-3xl text-center">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-400/30 bg-brand-400/10 px-4 py-1.5 text-sm font-medium text-brand-400">
-              Grassroots Fantasy League
-            </div>
-            <h1 className="font-display text-5xl font-bold tracking-tight sm:text-6xl lg:text-7xl text-white">
-              REPRESENT YOUR{" "}
-              <span className="bg-gradient-to-r from-brand-400 to-accent-500 bg-clip-text text-transparent">
-                UNIVERSITY
-              </span>
-            </h1>
-            <p className="mt-6 text-lg leading-relaxed text-gray-400 sm:text-xl">
-              Build a fantasy football squad, compete against classmates, and climb the national
-              Grassroots table — all while repping your school.
-            </p>
-            <div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-              <Link
-                href="/auth/register"
-                className="inline-flex h-12 items-center gap-2 rounded-xl bg-brand-400 px-7 text-sm font-semibold text-black shadow-lg shadow-brand-400/25 transition-all hover:bg-brand-500"
-              >
-                Sign Up
-              </Link>
-              <Link
-                href="/auth/login"
-                className="inline-flex h-12 items-center gap-2 rounded-xl border border-gray-700 px-7 text-sm font-semibold text-gray-300 transition-all hover:border-gray-500 hover:bg-gray-800"
-              >
-                Sign In
-              </Link>
-            </div>
+      <section className="relative z-10 mx-auto -mt-8 max-w-3xl px-4 md:-mt-14">
+        <div className="overflow-hidden rounded-[24px] bg-[#111] px-5 py-7 text-white shadow-[0_18px_50px_rgba(17,17,17,0.18)] sm:px-8 md:px-12 md:py-10">
+          <div className="relative mb-2 flex h-36 items-center justify-center md:h-44">
+            <HoloSwirl className="absolute inset-x-0 top-0 h-full w-full" />
+            <CometMark className="relative z-10 h-24 w-auto text-white md:h-28" />
+          </div>
+          <h1 className="text-center font-display text-[1.65rem] font-semibold leading-[1.15] tracking-tight sm:text-4xl">
+            Register to Play Grassroots Fantasy League
+          </h1>
+          <p className="mx-auto mt-4 max-w-xl text-center text-sm leading-relaxed text-white/90 md:text-[15px]">
+            Grassroots Fantasy League (GRFL) is a multi-competition fantasy football platform designed to bring organized grassroots football competitions universities, polytechnics, academies, community leagues, departmental tournaments and other verified local competitions into one digital ecosystem.
+          </p>
+          <div className="mt-6 flex gap-3">
+            <Link
+              href="/auth/login"
+              className="flex h-12 flex-1 items-center justify-center rounded-full border border-white bg-transparent text-sm font-semibold text-white"
+            >
+              Log in
+            </Link>
+            <Link
+              href="/auth/register"
+              className="flex h-12 flex-1 items-center justify-center rounded-full bg-white text-sm font-semibold text-[#111]"
+            >
+              Register now
+            </Link>
           </div>
         </div>
       </section>
 
-      {/* How It Works Section */}
-      <section className="relative py-20 sm:py-28 dark:bg-black bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="font-display text-3xl font-bold sm:text-4xl dark:text-white text-gray-900">
-              How it <span className="text-brand-400">works</span>
-            </h2>
-            <p className="mt-4 dark:text-gray-400 text-gray-600">Four steps. No filler pages until you sign in.</p>
-          </div>
-
-          <div className="mt-16 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {steps.map((step) => (
-              <div
-                key={step.number}
-                className="rounded-2xl border dark:border-gray-800 border-gray-200 dark:bg-gray-900/50 bg-gray-50 p-6"
-              >
-                <div className="mb-2 text-xs font-bold tracking-widest text-brand-400">
-                  STEP {step.number}
-                </div>
-                <h3 className="font-display text-lg font-semibold dark:text-white text-gray-900">{step.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed dark:text-gray-400 text-gray-600">{step.description}</p>
+      <section className="mt-8 rounded-t-[28px] bg-gradient-to-r from-[#c6f432] via-[#2dd4bf] to-[#7c3aed] px-4 pb-10 pt-6 md:mt-12 md:rounded-t-[36px]">
+        <div className="mx-auto flex max-w-6xl gap-3 overflow-x-auto pb-2 md:justify-center">
+          {cards.map((card, index) => (
+            <article
+              key={`${card.name}-${index}`}
+              className="w-[132px] shrink-0 overflow-hidden rounded-2xl border border-white/70 bg-white shadow-md md:w-[160px]"
+            >
+              <div className={`flex h-[150px] items-end justify-center ${card.kit}`}>
+                <img src={card.src} alt="" className="h-[140px] w-auto object-contain" />
               </div>
-            ))}
-          </div>
+              <div className="bg-[#157a3a] px-2 py-2 text-center">
+                <p className="text-xs font-bold text-white">{card.name}</p>
+                <p className="text-[9px] font-medium uppercase tracking-wide text-white/80">Placeholder</p>
+              </div>
+            </article>
+          ))}
         </div>
+        <p className="mx-auto mt-4 max-w-xl text-center text-[11px] font-semibold text-[#111]/70">
+          Player art is a placeholder. Replace the files in public/landing/ (names start with REPLACE-).
+        </p>
       </section>
-
-      <CinematicFooter />
     </div>
   );
 }

@@ -5,21 +5,21 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = {
   primary:
-    "bg-brand-500 text-white hover:bg-brand-600 active:bg-brand-700 shadow-sm shadow-brand-500/20",
+    "bg-brand-400 text-[#111] hover:bg-brand-300 active:bg-brand-500",
   secondary:
-    "bg-surface-700 text-surface-200 hover:bg-surface-600 active:bg-surface-500",
+    "bg-plum text-white hover:bg-plum-deep active:bg-plum-deep",
   outline:
-    "border border-surface-600 text-surface-300 hover:bg-surface-800 hover:border-surface-500 active:bg-surface-700",
+    "border border-[#111] bg-transparent text-[#111] hover:bg-[#111] hover:text-white",
   ghost:
-    "text-surface-400 hover:bg-surface-800 hover:text-surface-200 active:bg-surface-700",
+    "text-[#111]/70 hover:bg-black/5 hover:text-[#111]",
   danger:
-    "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm shadow-red-600/20",
+    "bg-red-600 text-white hover:bg-red-700 active:bg-red-800",
 };
 
 const buttonSizes = {
-  sm: "h-8 px-3 text-xs gap-1.5 rounded-md",
-  md: "h-10 px-5 text-sm gap-2 rounded-lg",
-  lg: "h-12 px-7 text-base gap-2.5 rounded-xl",
+  sm: "h-8 px-3.5 text-xs gap-1.5 rounded-full",
+  md: "h-10 px-5 text-sm gap-2 rounded-full",
+  lg: "h-12 px-7 text-base gap-2.5 rounded-full",
 };
 
 export interface ButtonProps
@@ -79,7 +79,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
         disabled={isDisabled}
         className={cn(
           "inline-flex items-center justify-center font-medium transition-all duration-200",
-          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-900",
+          "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400 focus-visible:ring-offset-2 focus-visible:ring-offset-white",
           "disabled:pointer-events-none disabled:opacity-50",
           buttonVariants[variant],
           buttonSizes[size],

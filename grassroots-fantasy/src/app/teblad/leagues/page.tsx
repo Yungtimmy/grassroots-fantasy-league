@@ -183,7 +183,7 @@ export default function AdminLeaguesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Manage Leagues</h1>
+          <h1 className="text-2xl font-bold text-[#111]">Manage Leagues</h1>
           <p className="text-surface-400 mt-1">Create and manage competitions</p>
         </div>
         <Button onClick={openCreate}>+ Create League</Button>

@@ -517,7 +517,7 @@ export default function GameweeksPage() {
     <div className="space-y-6">
       <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Gameweeks</h1>
+          <h1 className="text-2xl font-bold text-[#111]">Gameweeks</h1>
           <p className="text-surface-400 mt-1">Manage weekly fixtures and scoring</p>
         </div>
         <Button onClick={openCreate}>Create Gameweek</Button>

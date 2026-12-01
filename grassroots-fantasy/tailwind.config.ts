@@ -6,17 +6,25 @@ module.exports = {
     extend: {
       colors: {
         brand: {
-          50: '#f6ffe0',
-          100: '#eaffb3',
-          200: '#dfff80',
-          300: '#d4ff4d',
-          400: '#cdf22b',
-          500: '#b8d926',
-          600: '#96b01e',
-          700: '#748718',
-          800: '#5d6c14',
-          900: '#4a5612',
-          950: '#2a3008',
+          50: '#f8ffe8',
+          100: '#efffc4',
+          200: '#e2ff8f',
+          300: '#d4f85a',
+          400: '#c6f432',
+          500: '#b0dc16',
+          600: '#8ab30d',
+          700: '#68880d',
+          800: '#526b12',
+          900: '#445914',
+          950: '#243206',
+        },
+        plum: {
+          DEFAULT: '#2a0a33',
+          deep: '#1a0620',
+        },
+        teal: {
+          DEFAULT: '#14b8a6',
+          deep: '#0f766e',
         },
         accent: {
           50: '#eef3ff',
@@ -60,7 +68,7 @@ module.exports = {
         },
       },
       fontFamily: {
-        display: ['var(--font-display)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-body)', 'system-ui', 'sans-serif'],
         body: ['var(--font-body)', 'system-ui', 'sans-serif'],
       },
       backgroundImage: {
@@ -81,7 +89,7 @@ module.exports = {
         fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
         slideUp: { '0%': { opacity: '0', transform: 'translateY(20px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
         slideDown: { '0%': { opacity: '0', transform: 'translateY(-10px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
-        glow: { '0%': { boxShadow: '0 0 5px rgba(205,242,43,0.2)' }, '100%': { boxShadow: '0 0 20px rgba(205,242,43,0.4)' } },
+        glow: { '0%': { boxShadow: '0 0 5px rgba(198,244,50,0.2)' }, '100%': { boxShadow: '0 0 20px rgba(198,244,50,0.4)' } },
         marquee: { '0%': { transform: 'translateX(0)' }, '100%': { transform: 'translateX(-50%)' } },
       },
     },

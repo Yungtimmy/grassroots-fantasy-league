@@ -67,12 +67,12 @@ const steps = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-[#111]">
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div className="mb-8">
-          <Link href="/" className="text-sm text-gray-400 hover:text-white transition-colors">Home</Link>
+          <Link href="/" className="text-sm text-gray-400 hover:text-plum transition-colors">Home</Link>
           <span className="mx-2 text-gray-600">/</span>
-          <span className="text-sm text-brand-400">How It Works</span>
+          <span className="text-sm font-semibold text-plum">How It Works</span>
         </div>
 
         <h1 className="font-display text-3xl font-bold mb-2">How It Works</h1>
@@ -80,7 +80,7 @@ export default function HowItWorksPage() {
 
         <div className="space-y-6">
           {steps.map((step, i) => (
-            <div key={i} className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div key={i} className="flex gap-4 rounded-[24px] bg-[#111] p-6 text-white">
               <div className="flex-shrink-0">
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/20 text-brand-400">
                   {step.icon}
@@ -100,7 +100,7 @@ export default function HowItWorksPage() {
         <div className="mt-10 text-center">
           <Link
             href="/oauth/consent"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-400 px-6 py-3 text-sm font-semibold text-[#111] hover:bg-brand-300 transition-colors"
           >
             Get Started Now
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

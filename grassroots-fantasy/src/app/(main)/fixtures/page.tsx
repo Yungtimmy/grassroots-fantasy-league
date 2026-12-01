@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { Badge } from "@/components/ui/badge";
 
 interface Gameweek {
@@ -90,7 +89,7 @@ export default function GameweekPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black px-4 py-4">
+      <div className="px-1 py-2">
         <div className="mx-auto max-w-lg space-y-4">
           <div className="flex items-center gap-3">
             <div className="h-5 w-5 rounded bg-white/10 animate-pulse" />
@@ -128,20 +127,10 @@ export default function GameweekPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-50 dark:bg-surface-950">
-      {/* Header */}
-      <div className="sticky top-0 z-10 border-b border-surface-200 dark:border-surface-800 bg-white/80 dark:bg-surface-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-surface-500 hover:text-surface-700 dark:hover:text-surface-300">
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-            <span className="font-display text-sm font-semibold text-surface-900 dark:text-white">
-              Gameweek {selectedGW?.number ?? "—"}
-            </span>
-          </div>
+    <div>
+      <div className="mx-auto max-w-lg lg:max-w-3xl">
+        <div className="mb-4 flex items-center justify-between">
+          <h1 className="font-display text-2xl font-extrabold text-[#111]">Fixtures</h1>
           {gwStatus === "LIVE" && (
             <Badge variant="success" className="text-[10px]">
               <span className="mr-1 h-1.5 w-1.5 rounded-full bg-green-400 animate-pulse" />
@@ -149,9 +138,6 @@ export default function GameweekPage() {
             </Badge>
           )}
         </div>
-      </div>
-
-      <div className="mx-auto max-w-lg px-4 py-4">
         {/* GW Selector */}
         {gameweeks.length > 0 && (
           <div className="mb-4 flex gap-2 overflow-x-auto pb-2">
@@ -161,7 +147,7 @@ export default function GameweekPage() {
                 onClick={() => setSelectedGW(gw)}
                 className={`shrink-0 rounded-full px-4 py-1.5 text-xs font-medium transition-colors ${
                   selectedGW?.id === gw.id
-                    ? "bg-brand-500 text-white"
+                    ? "bg-brand-400 text-[#111]"
                     : "bg-surface-100 dark:bg-surface-800 text-surface-600 dark:text-surface-400"
                 }`}
               >
@@ -172,15 +158,15 @@ export default function GameweekPage() {
         )}
 
         {/* Tabs */}
-        <div className="mb-4 flex gap-1 rounded-xl bg-surface-100 dark:bg-surface-800 p-1">
+        <div className="mb-4 flex gap-1 rounded-full bg-[#111] p-1">
           {(["fixtures", "live", "ended"] as Tab[]).map((tab) => (
             <button
               key={tab}
               onClick={() => setActiveTab(tab)}
-              className={`flex-1 rounded-lg py-2 text-xs font-medium capitalize transition-colors ${
+              className={`flex-1 rounded-full py-2 text-xs font-semibold capitalize transition-colors ${
                 activeTab === tab
-                  ? "bg-white dark:bg-surface-700 text-surface-900 dark:text-white shadow-sm"
-                  : "text-surface-500"
+                  ? "bg-brand-400 text-[#111] shadow-sm"
+                  : "text-white/70"
               }`}
             >
               {tab}

@@ -184,7 +184,7 @@ export default function LeaderboardPage() {
     <div className="mx-auto max-w-6xl px-4 py-8">
       <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h1 className="font-display text-3xl font-bold text-white">Leaderboard</h1>
+          <h1 className="font-display text-3xl font-extrabold text-[#111]">Leaderboard</h1>
           <div className="mt-3 flex gap-2" role="tablist" aria-label="Leaderboard">
             {([
               ["national", "National"],
@@ -196,8 +196,8 @@ export default function LeaderboardPage() {
                 role="tab"
                 aria-selected={board === value}
                 onClick={() => setBoard(value)}
-                className={`rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                  board === value ? "bg-brand-500 text-white" : "bg-white/5 text-gray-300 hover:bg-white/10"
+                className={`rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
+                  board === value ? "bg-brand-400 text-[#111]" : "bg-white text-[#111] border border-black/10 hover:border-plum"
                 }`}
               >
                 {label}
@@ -263,7 +263,7 @@ export default function LeaderboardPage() {
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-gray-200 to-gray-400 text-2xl font-black text-gray-800 shadow-lg shadow-gray-500/20">
                 2
               </div>
-              <span className="block text-xs sm:text-sm font-semibold text-white text-center truncate w-full">{top3[1].playerName}</span>
+              <span className="block w-full truncate text-center text-xs font-semibold text-[#111] sm:text-sm">{top3[1].playerName}</span>
               <span className="block text-[10px] sm:text-xs text-gray-500 text-center">{top3[1].university}</span>
               <span className="mt-1 block font-display text-lg sm:text-xl font-bold text-gray-300">{top3[1].points}</span>
               <span className="mt-2 block w-full rounded-t-xl bg-gradient-to-t from-gray-500/30 to-gray-400/10 border border-gray-500/20 border-b-0 px-3 py-3 text-center" style={{ height: 80 }}>
@@ -289,7 +289,7 @@ export default function LeaderboardPage() {
               <span className="mb-3 flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-yellow-300 to-yellow-500 text-3xl font-black text-yellow-900 shadow-lg shadow-yellow-500/30">
                 1
               </span>
-              <span className="block text-sm sm:text-base font-bold text-white text-center truncate w-full">{top3[0].playerName}</span>
+              <span className="block w-full truncate text-center text-sm font-bold text-[#111] sm:text-base">{top3[0].playerName}</span>
               <span className="block text-xs text-gray-500 text-center">{top3[0].university}</span>
               <span className="mt-1 block font-display text-2xl sm:text-3xl font-black text-yellow-400">{top3[0].points}</span>
               <span className="mt-2 block w-full rounded-t-xl bg-gradient-to-t from-yellow-500/30 to-yellow-400/10 border border-yellow-500/20 border-b-0 px-3 py-3 text-center" style={{ height: 120 }}>
@@ -314,7 +314,7 @@ export default function LeaderboardPage() {
               <div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-amber-600 to-amber-800 text-2xl font-black text-amber-100 shadow-lg shadow-amber-600/20">
                 3
               </div>
-              <span className="block text-xs sm:text-sm font-semibold text-white text-center truncate w-full">{top3[2].playerName}</span>
+              <span className="block w-full truncate text-center text-xs font-semibold text-[#111] sm:text-sm">{top3[2].playerName}</span>
               <span className="block text-[10px] sm:text-xs text-gray-500 text-center">{top3[2].university}</span>
               <span className="mt-1 block font-display text-lg sm:text-xl font-bold text-amber-600">{top3[2].points}</span>
               <span className="mt-2 block w-full rounded-t-xl bg-gradient-to-t from-amber-600/30 to-amber-500/10 border border-amber-600/20 border-b-0 px-3 py-3 text-center" style={{ height: 60 }}>
@@ -326,14 +326,14 @@ export default function LeaderboardPage() {
       ) : null}
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-xl border border-white/10 bg-white/5">
-        <table className="w-full min-w-[500px]">
+      <div className="overflow-x-auto rounded-[24px] bg-[#111] text-white">
+        <table className="w-full">
           <thead>
             <tr className="border-b border-white/10 bg-white/5">
-              <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-400">Rank</th>
-              <th className="px-6 py-3 text-left text-xs font-medium uppercase text-gray-400">Manager</th>
-              <th className="px-6 py-3 text-right text-xs font-medium uppercase text-gray-400">Total Points</th>
-              <th className="px-6 py-3 text-center text-xs font-medium uppercase text-gray-400">Trend</th>
+              <th className="px-3 py-3 text-left text-xs font-medium uppercase text-gray-400 sm:px-6">Rank</th>
+              <th className="px-3 py-3 text-left text-xs font-medium uppercase text-gray-400 sm:px-6">Manager</th>
+              <th className="px-3 py-3 text-right text-xs font-medium uppercase text-gray-400 sm:px-6">Points</th>
+              <th className="px-3 py-3 text-center text-xs font-medium uppercase text-gray-400 sm:px-6">Trend</th>
             </tr>
           </thead>
           <tbody>
@@ -371,17 +371,17 @@ export default function LeaderboardPage() {
                       isYou ? "bg-brand-500/10" : ""
                     }`}
                   >
-                    <td className="px-6 py-4 text-sm font-medium text-gray-400">{entry.rank}</td>
-                    <td className="px-6 py-4 text-sm font-medium text-white">
+                    <td className="px-3 py-4 text-sm font-medium text-gray-400 sm:px-6">{entry.rank}</td>
+                    <td className="px-3 py-4 text-sm font-medium text-white sm:px-6">
                       {entry.playerName}
                       {isYou && (
                         <span className="ml-2 text-xs text-brand-400">(You)</span>
                       )}
                     </td>
-                    <td className="px-6 py-4 text-right font-mono text-sm font-semibold text-white">
+                    <td className="px-3 py-4 text-right font-mono text-sm font-semibold text-white sm:px-6">
                       {entry.points}
                     </td>
-                    <td className="px-6 py-4 text-center text-sm">
+                    <td className="px-3 py-4 text-center text-sm sm:px-6">
                       {entry.movement > 0 && (
                         <span className="inline-flex items-center gap-1 text-xs text-green-400">
                           <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -415,7 +415,7 @@ export default function LeaderboardPage() {
           <button
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             disabled={page === 1}
-            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-white transition-colors hover:bg-white/10 disabled:opacity-50"
+            className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[#111] transition-colors hover:border-plum disabled:opacity-50"
           >
             Previous
           </button>
@@ -425,7 +425,7 @@ export default function LeaderboardPage() {
           <button
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             disabled={page >= totalPages}
-            className="rounded-lg border border-white/10 bg-white/5 px-4 py-2 text-sm text-white transition-colors hover:bg-white/10 disabled:opacity-50"
+            className="rounded-full border border-black/10 bg-white px-4 py-2 text-sm font-semibold text-[#111] transition-colors hover:border-plum disabled:opacity-50"
           >
             Next
           </button>
@@ -433,7 +433,7 @@ export default function LeaderboardPage() {
       )}
 
       {!loading && data.length > 0 && (
-        <p className="mt-4 text-center text-xs text-gray-600">
+        <p className="mt-4 text-center text-xs text-[#111]/50">
           {data.length} player{data.length !== 1 ? "s" : ""} registered. Select a manager to view their squad.
         </p>
       )}

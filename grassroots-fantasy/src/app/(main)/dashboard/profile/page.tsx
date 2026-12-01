@@ -131,7 +131,7 @@ export default function ProfilePage() {
     return (
       <div className="max-w-2xl mx-auto space-y-6 px-4 py-8">
         <div className="h-8 w-24 rounded bg-white/10 animate-pulse" />
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 space-y-6">
+        <div className="space-y-6 rounded-[24px] bg-[#111] p-6">
           <div className="flex items-center gap-4">
             <div className="h-20 w-20 rounded-full bg-white/10 animate-pulse" />
             <div className="space-y-2">
@@ -153,8 +153,8 @@ export default function ProfilePage() {
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-6">
-      <h1 className="font-display text-2xl font-bold text-white">Profile</h1>
+    <div className="mx-auto max-w-lg space-y-6 lg:max-w-3xl">
+      <h1 className="font-display text-2xl font-extrabold text-[#111]">Profile</h1>
 
       {error && (
         <div className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
@@ -163,7 +163,7 @@ export default function ProfilePage() {
       )}
 
       {/* Profile Card */}
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+      <div className="rounded-[24px] bg-[#111] p-6 text-white">
         <div className="flex items-center gap-6 mb-6">
           <div className="relative group">
             <div className="h-20 w-20 rounded-2xl bg-brand-500/20 flex items-center justify-center text-brand-400 text-2xl font-bold overflow-hidden">
@@ -272,7 +272,7 @@ export default function ProfilePage() {
               <button
                 onClick={save}
                 disabled={saving}
-                className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-5 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 transition-colors disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-400 px-5 py-2.5 text-sm font-semibold text-[#111] hover:bg-brand-300 transition-colors disabled:opacity-50"
               >
                 {saving ? "Saving..." : "Save Changes"}
               </button>
@@ -286,7 +286,7 @@ export default function ProfilePage() {
                   setFacultyId(profile?.facultyId || "")
                   setDepartmentId(profile?.departmentId || "")
                 }}
-                className="rounded-xl bg-white/5 border border-white/10 px-5 py-2.5 text-sm text-gray-300 hover:bg-white/10 transition-colors"
+                className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white hover:bg-white/10 transition-colors"
               >
                 Cancel
               </button>
@@ -295,7 +295,7 @@ export default function ProfilePage() {
         ) : (
           <button
             onClick={() => setEditing(true)}
-            className="rounded-xl bg-white/5 border border-white/10 px-5 py-2.5 text-sm text-gray-300 hover:bg-white/10 transition-colors"
+            className="rounded-full border border-white/30 px-5 py-2.5 text-sm text-white hover:bg-white/10 transition-colors"
           >
             Edit Profile
           </button>
@@ -303,7 +303,7 @@ export default function ProfilePage() {
       </div>
 
       {/* Account Information */}
-      <div className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+      <div className="rounded-[24px] bg-[#111] p-6 text-white">
         <h3 className="text-lg font-semibold text-white mb-4">Account Information</h3>
         <div className="space-y-3">
           {[
@@ -326,11 +326,11 @@ export default function ProfilePage() {
 
       {/* Stats */}
       <div className="grid grid-cols-2 gap-4">
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
+        <div className="rounded-[24px] bg-[#111] p-6 text-center text-white">
           <p className="text-sm text-gray-400 mb-1">Total Points</p>
           <p className="text-3xl font-bold text-brand-400">{profile?.totalPoints ?? 0}</p>
         </div>
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 text-center backdrop-blur-xl">
+        <div className="rounded-[24px] bg-[#111] p-6 text-center text-white">
           <p className="text-sm text-gray-400 mb-1">Rank</p>
           <p className="text-3xl font-bold text-white">#{profile?.rank || "—"}</p>
         </div>

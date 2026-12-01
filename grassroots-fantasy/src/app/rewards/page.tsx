@@ -17,12 +17,12 @@ const features = [
 
 export default function RewardsPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-[#111]">
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div className="mb-8">
-          <Link href="/" className="text-sm text-gray-400 hover:text-white transition-colors">Home</Link>
+          <Link href="/" className="text-sm text-gray-400 hover:text-plum transition-colors">Home</Link>
           <span className="mx-2 text-gray-600">/</span>
-          <span className="text-sm text-brand-400">Rewards</span>
+          <span className="text-sm font-semibold text-plum">Rewards</span>
         </div>
 
         {/* Hero */}
@@ -33,7 +33,7 @@ export default function RewardsPage() {
 
         {/* Prize Pool Card */}
         <div className="rounded-2xl border border-brand-500/30 bg-brand-500/10 p-8 mb-8 text-center backdrop-blur-xl">
-          <p className="text-sm text-brand-400 mb-2">Total Prize Pool</p>
+          <p className="text-sm font-semibold text-plum mb-2">Total Prize Pool</p>
           <p className="font-display text-4xl font-bold text-brand-400 mb-2">40% + 20% + 10% = 70%</p>
           <p className="text-sm text-gray-400">of the total entry fee pool is distributed to top 3 players</p>
         </div>
@@ -41,7 +41,7 @@ export default function RewardsPage() {
         {/* Prize Breakdown */}
         <div className="space-y-4 mb-10">
           {prizes.map((prize, i) => (
-            <div key={i} className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div key={i} className="flex items-center gap-4 rounded-[24px] bg-[#111] p-6 text-white">
               <div className="text-3xl">{prize.icon}</div>
               <div className="flex-1">
                 <div className="flex items-center gap-2">
@@ -58,7 +58,7 @@ export default function RewardsPage() {
         </div>
 
         {/* Pool Explanation */}
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-6 mb-10 backdrop-blur-xl">
+        <div className="rounded-[24px] bg-[#111] p-6 mb-10 text-white">
           <h3 className="font-display text-lg font-semibold text-white mb-3">How the Pool Grows</h3>
           <div className="space-y-3 text-sm text-gray-300">
             <div className="flex items-start gap-3">
@@ -83,7 +83,7 @@ export default function RewardsPage() {
         {/* Features */}
         <div className="grid grid-cols-2 gap-4 mb-10">
           {features.map((f, i) => (
-            <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-xl">
+            <div key={i} className="rounded-[24px] bg-[#111] p-5 text-white">
               <div className="text-2xl mb-2">{f.icon}</div>
               <h4 className="font-display text-sm font-semibold text-white mb-1">{f.title}</h4>
               <p className="text-xs text-gray-400">{f.desc}</p>
@@ -94,7 +94,7 @@ export default function RewardsPage() {
         <div className="text-center">
           <Link
             href="/oauth/consent"
-            className="inline-flex items-center gap-2 rounded-xl bg-brand-500 px-6 py-3 text-sm font-semibold text-white hover:bg-brand-600 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-400 px-6 py-3 text-sm font-semibold text-[#111] hover:bg-brand-300 transition-colors"
           >
             Join Now & Compete
             <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

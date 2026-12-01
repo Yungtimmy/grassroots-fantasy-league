@@ -46,12 +46,12 @@ const sections = [
 
 export default function DocsPage() {
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-white text-[#111]">
       <div className="mx-auto max-w-3xl px-4 py-12">
         <div className="mb-8">
-          <Link href="/" className="text-sm text-gray-400 hover:text-white transition-colors">Home</Link>
+          <Link href="/" className="text-sm text-gray-400 hover:text-plum transition-colors">Home</Link>
           <span className="mx-2 text-gray-600">/</span>
-          <span className="text-sm text-brand-400">Documentation</span>
+          <span className="text-sm font-semibold text-plum">Documentation</span>
         </div>
 
         <h1 className="font-display text-3xl font-bold mb-2">Documentation</h1>
@@ -59,7 +59,7 @@ export default function DocsPage() {
 
         <div className="space-y-8">
           {sections.map((section, i) => (
-            <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+            <div key={i} className="rounded-[24px] bg-[#111] p-6 text-white">
               <h2 className="font-display text-xl font-semibold text-white mb-3">{section.title}</h2>
               <p className="text-gray-300 text-sm leading-relaxed">{section.content}</p>
               {section.items && (

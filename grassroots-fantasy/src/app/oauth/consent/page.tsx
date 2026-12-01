@@ -40,20 +40,20 @@ export default function OAuthConsentPage() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+    <div className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-white px-4 py-10">
       <div className="w-full max-w-md">
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-brand-500">
-            <svg className="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-            </svg>
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-plum">
+            <img src="/logo.png" alt="" className="h-8 w-8 object-contain" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-white">
-            Grassroots Fantasy
+          <h1 className="font-display text-2xl font-extrabold leading-tight text-[#111]">
+            Grassroots
+            <br />
+            Fantasy League
           </h1>
         </div>
 
-        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 shadow-xl text-center backdrop-blur-xl">
+        <div className="rounded-[24px] bg-[#111] p-8 text-center text-white shadow-xl">
           <h2 className="font-display text-xl font-bold text-white mb-2">
             Welcome to GFL
           </h2>
@@ -71,7 +71,7 @@ export default function OAuthConsentPage() {
             onClick={handleGoogleLogin}
             variant="outline"
             size="lg"
-            className="w-full"
+            className="w-full border-white bg-white text-[#111] hover:bg-brand-400"
             loading={loading}
           >
             <svg className="mr-2 h-5 w-5" viewBox="0 0 24 24">

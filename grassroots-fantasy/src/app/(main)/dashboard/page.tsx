@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { useAuth } from "@/components/layout/auth-provider"
 
 interface DashboardData {
   authenticated: boolean
@@ -80,7 +79,6 @@ function CountdownTimer({ deadline }: { deadline: string }) {
 }
 
 export default function DashboardPage() {
-  const { user } = useAuth()
   const router = useRouter()
   const [data, setData] = useState<DashboardData | null>(null)
   const [loading, setLoading] = useState(true)
@@ -107,10 +105,9 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black px-4 py-6">
-        <div className="mx-auto max-w-lg space-y-6">
-          {/* Gameweek skeleton */}
-          <div className="rounded-3xl border border-white/10 bg-white/5 p-6">
+      <div className="mx-auto max-w-lg px-1 py-2">
+        <div className="space-y-6">
+          <div className="rounded-[24px] bg-[#111] p-6">
             <div className="flex items-center justify-between mb-5">
               <div className="space-y-2">
                 <div className="h-5 w-32 rounded-lg bg-white/10 animate-pulse" />
@@ -133,20 +130,19 @@ export default function DashboardPage() {
           {/* Squad skeleton */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="h-4 w-20 rounded bg-white/10 animate-pulse" />
-              <div className="h-3 w-16 rounded bg-white/5 animate-pulse" />
+              <div className="h-4 w-20 rounded bg-black/10 animate-pulse" />
+              <div className="h-3 w-16 rounded bg-black/5 animate-pulse" />
             </div>
             <div className="grid grid-cols-5 gap-2">
-              {[1,2,3,4,5].map(i => <div key={i} className="aspect-square rounded bg-white/5 animate-pulse" />)}
+              {[1,2,3,4,5].map(i => <div key={i} className="aspect-square rounded-2xl bg-[#e7f8c4] animate-pulse" />)}
             </div>
           </div>
-          {/* Leaderboard skeleton */}
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <div className="h-4 w-28 rounded bg-white/10 animate-pulse" />
-              <div className="h-3 w-14 rounded bg-white/5 animate-pulse" />
+              <div className="h-4 w-28 rounded bg-black/10 animate-pulse" />
+              <div className="h-3 w-14 rounded bg-black/5 animate-pulse" />
             </div>
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-1">
+            <div className="rounded-[24px] bg-[#111] p-1">
               {[1,2,3,4].map(i => (
                 <div key={i} className="flex items-center gap-3 px-4 py-3 border-b border-white/5 last:border-0">
                   <div className="w-6 h-4 rounded bg-white/10 animate-pulse" />
@@ -167,32 +163,9 @@ export default function DashboardPage() {
   const rankChange = data?.rankChange ?? 0
 
   return (
-    <div className="min-h-screen bg-black">
-      {/* Header */}
-      <div className="sticky top-0 z-10 border-b border-white/10 bg-black/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
-          <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500">
-              <svg className="h-4 w-4 text-white" fill="currentColor" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" />
-              </svg>
-            </div>
-            <span className="font-display text-lg font-bold text-white">
-              Grassroots Fantasy
-            </span>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="text-sm text-gray-400">{user?.name?.split(" ")[0]}</span>
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-brand-500 text-xs font-bold text-white">
-              {user?.name?.charAt(0)?.toUpperCase() || "U"}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-lg px-4 py-6">
-        {/* Main Card */}
-        <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-xl">
+    <div>
+      <div className="mx-auto max-w-lg lg:max-w-3xl">
+        <div className="rounded-[24px] bg-[#111] p-6 text-white">
           {/* Gameweek Header */}
           <div className="flex items-center justify-between mb-5">
             <div>
@@ -283,8 +256,8 @@ export default function DashboardPage() {
         {/* My Squad */}
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-white">My Squad</h2>
-            <Link href="/squad" className="flex items-center gap-1 text-xs font-medium text-brand-400 hover:text-brand-300">
+            <h2 className="font-display text-base font-semibold text-[#111]">My Squad</h2>
+            <Link href="/squad" className="flex items-center gap-1 text-xs font-semibold text-plum">
               View Squad
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -297,7 +270,7 @@ export default function DashboardPage() {
               return (
                 <div
                   key={`${pos}-${i}`}
-                  className="aspect-square flex flex-col items-center justify-center bg-white/5 border border-white/10"
+                  className="flex aspect-square flex-col items-center justify-center rounded-2xl border border-[#157a3a]/20 bg-[#e7f8c4]"
                 >
                   {player ? (
                     <>
@@ -328,15 +301,15 @@ export default function DashboardPage() {
         {/* Leaderboard Preview */}
         <div className="mt-6">
           <div className="mb-3 flex items-center justify-between">
-            <h2 className="font-display text-base font-semibold text-white">Leaderboard Preview</h2>
-            <Link href="/leaderboard" className="flex items-center gap-1 text-xs font-medium text-brand-400 hover:text-brand-300">
+            <h2 className="font-display text-base font-semibold text-[#111]">Leaderboard Preview</h2>
+            <Link href="/leaderboard" className="flex items-center gap-1 text-xs font-semibold text-plum">
               View All
               <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
               </svg>
             </Link>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-white/5 overflow-hidden">
+          <div className="overflow-hidden rounded-[24px] bg-[#111] text-white">
             {data?.nearbyPlayers && data.nearbyPlayers.length > 0 ? (
               <>
                 {/* User's rank at top */}

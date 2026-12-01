@@ -35,7 +35,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-sm font-medium text-surface-300"
+            className="text-sm font-medium text-current"
           >
             {label}
           </label>
@@ -51,10 +51,10 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
             id={inputId}
             type={type}
             className={cn(
-              "flex h-10 w-full rounded-lg bg-surface-900 border border-surface-600 px-3 py-2 text-sm text-surface-100",
-              "placeholder:text-surface-500",
+              "flex h-11 w-full rounded-full bg-white border border-black/15 px-4 py-2 text-sm text-[#111]",
+              "placeholder:text-[#111]/40",
               "transition-colors duration-200",
-              "focus:outline-none focus:ring-2 focus:ring-brand-500/40 focus:border-brand-500",
+              "focus:outline-none focus:ring-2 focus:ring-brand-400/70 focus:border-brand-400",
               "disabled:cursor-not-allowed disabled:opacity-50",
               error &&
                 "border-red-500/60 focus:ring-red-500/40 focus:border-red-500",

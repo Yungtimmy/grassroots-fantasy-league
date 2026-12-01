@@ -156,13 +156,13 @@ function RegisterForm() {
       <div className="mx-auto max-w-md px-4 py-10">
         {/* Logo */}
         <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-brand-500">
-            <svg className="h-8 w-8 text-white" fill="currentColor" viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="10" />
-            </svg>
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-plum">
+            <img src="/logo.png" alt="" className="h-8 w-8 object-contain" />
           </div>
-          <h1 className="font-display text-2xl font-bold text-surface-900 dark:text-white">
-            Grassroots Fantasy
+          <h1 className="font-display text-2xl font-extrabold leading-tight text-surface-900 dark:text-white">
+            Grassroots
+            <br />
+            Fantasy League
           </h1>
         </div>
 
@@ -191,7 +191,7 @@ function RegisterForm() {
         )}
 
         {/* Form Card */}
-        <div className="rounded-2xl border border-surface-200 dark:border-surface-700/50 bg-white dark:bg-surface-800/80 p-6 shadow-xl">
+        <div className="rounded-[24px] border border-black/5 bg-white p-6 shadow-xl">
           <div className="mb-6 text-center">
             <h2 className="font-display text-xl font-bold text-surface-900 dark:text-white">
               Complete Your Profile

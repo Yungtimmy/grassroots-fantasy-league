@@ -139,7 +139,7 @@ export default function UniversitiesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Universities</h1>
+          <h1 className="text-2xl font-bold text-[#111]">Universities</h1>
           <p className="text-surface-400 mt-1">
             Universities you add here appear as choices when students register.
           </p>

@@ -56,7 +56,7 @@ export default function PaymentsPage() {
 
   return (
     <div>
-      <h1 className="text-3xl font-bold mb-8">Payment History</h1>
+      <h1 className="mb-8 font-display text-3xl font-extrabold text-[#111]">Payment History</h1>
 
       {error && (
         <div className="mb-6 rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400">
@@ -64,7 +64,7 @@ export default function PaymentsPage() {
         </div>
       )}
 
-      <div className="rounded-xl bg-surface-900 border border-surface-800 overflow-hidden">
+      <div className="overflow-hidden rounded-[24px] bg-[#111] text-white">
         {loading ? (
           <div className="p-12 text-center text-surface-400">Loading payments...</div>
         ) : payments.length === 0 ? (

@@ -38,7 +38,7 @@ function Tabs({ tabs, value, onChange, className, size = "md" }: TabsProps) {
   return (
     <div
       role="tablist"
-      className={cn("flex gap-1 rounded-xl bg-surface-900 p-1", className)}
+      className={cn("flex gap-1 rounded-full bg-[#111] p-1", className)}
     >
       {tabs.map((tab) => {
         const isActive = tab.id === activeId;
@@ -52,12 +52,12 @@ function Tabs({ tabs, value, onChange, className, size = "md" }: TabsProps) {
             onClick={() => handleChange(tab.id)}
             className={cn(
               "relative flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200",
-              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-2 focus-visible:ring-offset-surface-900",
-              "disabled:cursor-not-allowed disabled:opacity-40",
+              "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-400",
+              "disabled:cursor-not-allowed disabled:opacity-40 rounded-full",
               tabSizes[size],
               isActive
-                ? "bg-surface-700 text-surface-100 shadow-sm"
-                : "text-surface-400 hover:text-surface-300 hover:bg-surface-800"
+                ? "bg-brand-400 text-[#111] shadow-sm"
+                : "text-white/70 hover:text-white hover:bg-white/10"
             )}
           >
             {tab.icon && (
