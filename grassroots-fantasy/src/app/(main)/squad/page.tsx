@@ -1,7 +1,6 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Link from "next/link";
 import { useAuth } from "@/components/layout/auth-provider";
 import { FANTASY_BUDGET, formatFantasyPrice, getPositionColor } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -393,7 +392,7 @@ export default function SquadPage() {
 
   if (teamLoading) {
     return (
-      <div className="min-h-screen bg-black px-4 py-4">
+      <div className="px-1 py-2">
         <div className="mx-auto max-w-lg space-y-4">
           <div className="flex items-center gap-3">
             <div className="h-5 w-5 rounded bg-white/10 animate-pulse" />
@@ -418,24 +417,9 @@ export default function SquadPage() {
   }
 
   return (
-    <div className="min-h-screen bg-surface-50 dark:bg-surface-950">
-      {/* Header */}
-      <div className="sticky top-0 z-10 border-b border-surface-200 dark:border-surface-800 bg-white/80 dark:bg-surface-950/80 backdrop-blur-xl">
-        <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
-          <div className="flex items-center gap-3">
-            <Link href="/dashboard" className="text-surface-500 hover:text-surface-700 dark:hover:text-surface-300">
-              <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-            <span className="font-display text-sm font-semibold text-surface-900 dark:text-white">
-              My Team
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <div className="mx-auto max-w-lg px-4 py-4">
+    <div>
+      <div className="mx-auto max-w-lg lg:max-w-3xl">
+        <h1 className="mb-4 font-display text-2xl font-extrabold text-[#111]">Pick Team</h1>
         {/* Gameweek Locked Banner */}
         {gameweekLocked && (
           <div className="mb-4 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3">
@@ -473,7 +457,7 @@ export default function SquadPage() {
             value={formation}
             onChange={(e) => changeFormation(e.target.value)}
             disabled={gameweekLocked}
-            className="flex-1 rounded-xl border border-surface-200 dark:border-surface-700 bg-white dark:bg-surface-800 px-3 py-2.5 text-sm text-surface-900 dark:text-white disabled:opacity-50"
+            className="h-10 flex-1 rounded-full border border-black/10 bg-white px-4 text-sm font-semibold text-[#111] disabled:opacity-50"
           >
             {Object.keys(FORMATIONS).map((f) => (
               <option key={f} value={f}>{f}</option>
@@ -503,7 +487,7 @@ export default function SquadPage() {
 
         {/* Pitch */}
         <div
-          className="relative rounded-2xl border border-surface-200 dark:border-surface-700/40 bg-green-600 p-4 bg-cover bg-center overflow-hidden"
+          className="relative overflow-hidden rounded-[24px] border border-black/5 bg-green-600 bg-cover bg-center p-4"
           style={{ backgroundImage: "url('/pitch.jpg'), linear-gradient(to bottom, #16a34a, #15803c)" }}
         >
           <div className="absolute inset-0 bg-green-600/80" />
@@ -538,7 +522,7 @@ export default function SquadPage() {
         </div>
 
         {/* Substitutes */}
-        <div className="mt-4 rounded-2xl border border-surface-200 dark:border-surface-700/50 bg-white dark:bg-surface-800/80 p-4">
+        <div className="mt-4 rounded-[24px] border border-black/5 bg-white p-4 shadow-sm">
           <div className="mb-3 flex items-center justify-between">
             <p className="text-xs font-semibold uppercase text-surface-500">
               Substitutes · {subs.filter((s) => s.player).length}/5
@@ -565,7 +549,7 @@ export default function SquadPage() {
         </div>
 
         {/* Player Market */}
-        <div className="mt-4 rounded-2xl border border-surface-200 dark:border-surface-700/50 bg-white dark:bg-surface-800/80 p-4">
+        <div className="mt-4 rounded-[24px] border border-black/5 bg-white p-4 shadow-sm">
           <h2 className="mb-3 font-display text-sm font-semibold text-surface-900 dark:text-white">
             Player Market
           </h2>
@@ -582,7 +566,7 @@ export default function SquadPage() {
                 onClick={() => setPosFilter(p)}
                 className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                   posFilter === p
-                    ? "bg-brand-500 text-white"
+                    ? "bg-brand-400 text-[#111]"
                     : "bg-surface-100 dark:bg-surface-700 text-surface-600 dark:text-surface-400"
                 }`}
               >

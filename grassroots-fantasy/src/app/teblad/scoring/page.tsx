@@ -153,7 +153,7 @@ export default function ScoringPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Scoring Rules</h1>
+          <h1 className="text-2xl font-bold text-[#111]">Scoring Rules</h1>
           <p className="text-surface-400 mt-1">Configure points for player events</p>
         </div>
         <Button onClick={openCreate}>Add Rule</Button>

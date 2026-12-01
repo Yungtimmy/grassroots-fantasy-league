@@ -249,9 +249,9 @@ export default function LeagueDetailPage() {
 
       <div className="mx-auto max-w-lg px-4 py-6">
         {/* League Header Card */}
-        <div className="overflow-hidden rounded-2xl border border-surface-200 dark:border-surface-700/50 bg-white dark:bg-surface-800/80">
+        <div className="overflow-hidden rounded-[24px] border border-black/5 bg-white shadow-sm">
           {/* Green Banner */}
-          <div className="bg-gradient-to-r from-brand-500 to-brand-600 px-6 py-8">
+          <div className="bg-gradient-to-r from-[#2a0a33] via-[#0f766e] to-[#14967a] px-6 py-8">
             <div className="flex items-center gap-4">
               <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/20 text-xl font-bold text-white">
                 {league.university.shortName.slice(0, 3).toUpperCase()}

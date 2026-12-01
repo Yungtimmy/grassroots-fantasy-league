@@ -106,7 +106,7 @@ export default function AdminDashboardPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="text-2xl font-bold text-white">Admin</h1>
+        <h1 className="text-2xl font-bold text-[#111]">Admin</h1>
         <p className="text-surface-400 mt-1">
           Operator console. Add universities, clubs, players, gameweeks and fixtures here — nothing is mocked.
         </p>
@@ -164,10 +164,10 @@ export default function AdminDashboardPage() {
               <Button variant="secondary" size="sm">4. Players</Button>
             </Link>
             <Link href="/teblad/gameweeks">
-              <Button variant="outline" size="sm">5. Gameweeks</Button>
+              <Button variant="outline" size="sm" className="border-white/50 text-white hover:bg-white hover:text-[#111]">5. Gameweeks</Button>
             </Link>
             <Link href="/teblad/matches">
-              <Button variant="outline" size="sm">6. Fixtures</Button>
+              <Button variant="outline" size="sm" className="border-white/50 text-white hover:bg-white hover:text-[#111]">6. Fixtures</Button>
             </Link>
           </div>
           <div className="mt-6 pt-6 border-t border-surface-700/50">

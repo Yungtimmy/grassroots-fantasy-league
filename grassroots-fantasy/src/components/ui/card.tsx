@@ -11,7 +11,7 @@ const CardRoot = React.forwardRef<
   <div
     ref={ref}
     className={cn(
-      "rounded-2xl border border-surface-700/50 bg-surface-800/80 backdrop-blur-sm shadow-lg shadow-black/10",
+      "rounded-[24px] border border-white/10 bg-[#111] text-white shadow-lg shadow-black/10",
       className
     )}
     {...props}

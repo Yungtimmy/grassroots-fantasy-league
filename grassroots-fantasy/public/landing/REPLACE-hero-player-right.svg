@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 320" role="img" aria-label="Placeholder footballer, replace this file">
+  <title>REPLACE — hero player right</title>
+  <rect width="220" height="320" fill="none"/>
+  <path d="M70 48c8-22 70-24 82 4 4 12-2 24-10 30-12-14-48-16-60-2-8-10-14-22-12-32z" fill="#1a1208"/>
+  <ellipse cx="110" cy="82" rx="36" ry="40" fill="#8d5524"/>
+  <path d="M92 98c8 12 30 12 38 0" fill="none" stroke="#3b1d0e" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="96" cy="78" r="3.2" fill="#1a1208"/>
+  <circle cx="126" cy="78" r="3.2" fill="#1a1208"/>
+  <path d="M88 70c8-6 14-4 18 2" fill="none" stroke="#1a1208" stroke-width="2" stroke-linecap="round"/>
+  <path d="M116 70c8-6 14-4 18 2" fill="none" stroke="#1a1208" stroke-width="2" stroke-linecap="round"/>
+  <rect x="98" y="116" width="24" height="16" rx="6" fill="#7a4a22"/>
+  <path d="M46 154c10-26 30-32 64-32s54 6 64 32l14 112H34L46 154z" fill="#1f8a42"/>
+  <path d="M64 130h92l-6 22H70l-6-22z" fill="#146b32"/>
+  <!-- pattern -->
+  <path d="M58 176h108M62 196h100M66 216h92" stroke="#c6f432" stroke-width="3" opacity="0.85"/>
+  <path d="M48 158c-26 16-28 58-8 84" fill="none" stroke="#8d5524" stroke-width="16" stroke-linecap="round"/>
+  <path d="M174 158c20 28 8 70-16 86" fill="none" stroke="#8d5524" stroke-width="16" stroke-linecap="round"/>
+  <path d="M60 236h104l6 36H66l-6-36z" fill="#146b32"/>
+  <path d="M76 272c-6 22 0 40 8 46" fill="none" stroke="#8d5524" stroke-width="16" stroke-linecap="round"/>
+  <path d="M146 272c8 18 2 40-6 46" fill="none" stroke="#8d5524" stroke-width="16" stroke-linecap="round"/>
+  <path d="M70 312h22l2 8H68z" fill="#111"/>
+  <path d="M132 312h22l-2 8h-24z" fill="#111"/>
+  <text x="110" y="16" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="700" fill="#14532d">REPLACE</text>
+</svg>

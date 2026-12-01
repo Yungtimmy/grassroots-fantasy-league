@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 200" role="img" aria-label="Placeholder player card, replace this file">
+  <title>REPLACE — card player 1</title>
+  <rect width="160" height="200" fill="#e7f8c4"/>
+  <ellipse cx="80" cy="48" rx="22" ry="24" fill="#c68642"/>
+  <path d="M62 36c4-16 36-16 40 2-8-10-28-10-40-2z" fill="#1a1208"/>
+  <circle cx="72" cy="48" r="2" fill="#1a1208"/>
+  <circle cx="88" cy="48" r="2" fill="#1a1208"/>
+  <path d="M70 58c4 6 16 6 20 0" fill="none" stroke="#6b3a1f" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M38 86c6-16 22-22 42-22s36 6 42 22l10 78H28L38 86z" fill="#157a3a"/>
+  <path d="M58 74h44l4 16H54l4-16z" fill="#c6f432"/>
+  <path d="M36 92c-14 8-16 28-8 42" fill="none" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+  <path d="M124 92c14 8 16 28 8 42" fill="none" stroke="#c68642" stroke-width="10" stroke-linecap="round"/>
+  <path d="M48 150h64l4 22H44l4-22z" fill="#0e6b32"/>
+  <text x="80" y="192" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="700" fill="#14532d">REPLACE</text>
+</svg>

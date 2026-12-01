@@ -29,18 +29,20 @@ export function ParticleAssemblyLoader({
 
   return (
     <div
-      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-white"
       aria-label="Loading"
       role="status"
     >
       <div className="relative flex flex-col items-center gap-4">
-        <img
-          src="/logo.png"
-          alt="GFL"
-          className="h-16 w-16 animate-pulse-slow object-contain"
-          draggable={false}
-        />
-        <div className="h-5 w-5 animate-spin rounded-full border-2 border-brand-400/30 border-t-brand-400" />
+        <span className="flex h-16 w-16 items-center justify-center rounded-full bg-plum">
+          <img
+            src="/logo.png"
+            alt="GFL"
+            className="h-10 w-10 animate-pulse-slow object-contain"
+            draggable={false}
+          />
+        </span>
+        <div className="h-5 w-5 animate-spin rounded-full border-2 border-plum/20 border-t-plum" />
       </div>
     </div>
   );

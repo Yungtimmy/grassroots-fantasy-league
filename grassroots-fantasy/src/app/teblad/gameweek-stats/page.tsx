@@ -79,7 +79,7 @@ export default function GameweekStatsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Gameweek Stats</h1>
+        <h1 className="text-2xl font-bold text-[#111]">Gameweek Stats</h1>
         <p className="text-surface-400 mt-1">Per-gameweek player statistics</p>
       </div>
 
@@ -111,7 +111,7 @@ export default function GameweekStatsPage() {
                       className={cn(
                         "shrink-0 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors",
                         selected
-                          ? "border-brand-500 bg-brand-500 text-white"
+                          ? "border-brand-400 bg-brand-400 text-[#111]"
                           : "border-surface-600 bg-surface-900 text-surface-200 hover:border-surface-500"
                       )}
                     >

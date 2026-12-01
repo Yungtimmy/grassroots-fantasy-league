@@ -80,18 +80,18 @@ function ConfirmInner() {
 
   if (error) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center px-4">
+      <div className="min-h-screen bg-white flex items-center justify-center px-4">
         <div className="text-center">
           <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-red-500/20">
             <svg className="h-6 w-6 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
           </div>
-          <h2 className="text-lg font-semibold text-white mb-2">Authentication Failed</h2>
-          <p className="text-sm text-gray-400 mb-4">{error}</p>
+          <h2 className="text-lg font-semibold text-[#111] mb-2">Authentication Failed</h2>
+          <p className="text-sm text-[#111]/60 mb-4">{error}</p>
           <a
             href="/oauth/consent"
-            className="inline-flex items-center justify-center rounded-xl bg-brand-500 px-4 py-2 text-sm font-medium text-white hover:bg-brand-600"
+            className="inline-flex items-center justify-center rounded-full bg-brand-400 px-4 py-2 text-sm font-medium text-[#111] hover:bg-brand-300"
           >
             Try Again
           </a>
@@ -101,10 +101,10 @@ function ConfirmInner() {
   }
 
   return (
-    <div className="min-h-screen bg-black flex items-center justify-center">
+    <div className="min-h-screen bg-white flex items-center justify-center">
       <div className="text-center">
         <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-        <p className="text-sm text-gray-400">Completing sign in...</p>
+        <p className="text-sm text-[#111]/60">Completing sign in...</p>
       </div>
     </div>
   );
@@ -113,10 +113,10 @@ function ConfirmInner() {
 export default function AuthConfirmPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="min-h-screen bg-white flex items-center justify-center">
         <div className="text-center">
           <div className="mx-auto mb-4 h-10 w-10 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
-          <p className="text-sm text-gray-400">Loading...</p>
+          <p className="text-sm text-[#111]/60">Loading...</p>
         </div>
       </div>
     }>

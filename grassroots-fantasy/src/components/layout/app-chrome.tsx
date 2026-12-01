@@ -15,8 +15,7 @@ export function AppChrome({ children }: { children: React.ReactNode }) {
   // Keep App Router children mounted on every render. Replacing {children}
   // with a placeholder (the old !mounted gate) unmounts OuterLayoutRouter
   // and throws: "invariant expected layout router to be mounted".
-  const hideChrome =
-    pathname.startsWith("/teblad") || pathname.startsWith("/auth");
+  const hideChrome = pathname.startsWith("/teblad");
 
   useEffect(() => {
     const seen = sessionStorage.getItem("gfl-intro-seen");

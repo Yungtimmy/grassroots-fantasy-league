@@ -121,7 +121,7 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
     return (
       <div ref={containerRef as any} className={cn("relative w-full", className)}>
         {label && (
-          <label className="mb-1.5 block text-sm font-medium text-surface-300">
+          <label className="mb-1.5 block text-sm font-medium text-current">
             {label}
           </label>
         )}
@@ -134,16 +134,16 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
           }}
           onKeyDown={handleKeyDown}
           className={cn(
-            "flex w-full items-center justify-between rounded-lg border bg-surface-900 transition-colors duration-200",
+            "flex w-full items-center justify-between rounded-full border bg-white transition-colors duration-200",
             "text-left",
             selectSizes[size],
             error
               ? "border-red-500/60 focus:ring-red-500/40"
-              : "border-surface-600",
-            open && !error && "ring-2 ring-brand-500/40 border-brand-500",
+              : "border-black/15",
+            open && !error && "ring-2 ring-brand-400/70 border-brand-400",
             "focus:outline-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
-            selected ? "text-surface-100" : "text-surface-500"
+            selected ? "text-[#111]" : "text-[#111]/45"
           )}
           aria-haspopup="listbox"
           aria-expanded={open}
@@ -175,8 +175,8 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
             ref={listRef}
             role="listbox"
             className={cn(
-              "absolute z-50 mt-1.5 w-full overflow-auto rounded-lg border border-surface-700",
-              "bg-surface-800 shadow-xl shadow-black/30",
+              "absolute z-50 mt-1.5 w-full overflow-auto rounded-2xl border border-black/10",
+              "bg-white shadow-xl shadow-black/10",
               "max-h-60 animate-slide-down",
               "focus:outline-none"
             )}
@@ -203,13 +203,13 @@ const Select = React.forwardRef<HTMLDivElement, SelectProps>(
                   className={cn(
                     "flex cursor-pointer items-center px-3 py-2 text-sm transition-colors",
                     opt.disabled && "cursor-not-allowed opacity-40",
-                    opt.value === value && "bg-brand-500/15 text-brand-400",
+                    opt.value === value && "bg-brand-400/30 text-[#111]",
                     opt.value !== value &&
                       !opt.disabled &&
-                      "text-surface-200 hover:bg-surface-700",
+                      "text-[#111] hover:bg-black/5",
                     highlightedIndex === i &&
                       opt.value !== value &&
-                      "bg-surface-700"
+                      "bg-black/5"
                   )}
                 >
                   <span className="flex-1 truncate">{opt.label}</span>

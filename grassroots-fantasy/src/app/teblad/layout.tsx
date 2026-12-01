@@ -3,9 +3,11 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { CometMark } from "@/components/brand/comet-mark";
 
 const NAV_ITEMS = [
   { label: "Dashboard", href: "/teblad", icon: "📊" },
@@ -70,25 +72,25 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   if (checking) {
     return (
-      <div className="min-h-screen bg-surface-950 flex items-center justify-center">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
+      <div className="flex min-h-screen items-center justify-center bg-white">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-plum border-t-transparent" />
       </div>
     );
   }
 
   if (!unlocked) {
     return (
-      <div className="min-h-screen bg-surface-950 flex items-center justify-center px-4">
+      <div className="flex min-h-screen items-center justify-center bg-white px-4">
         <form
           onSubmit={handleUnlock}
-          className="w-full max-w-sm rounded-2xl border border-surface-800 bg-surface-900 p-8"
+          className="w-full max-w-sm rounded-[24px] bg-[#111] p-8 text-white"
         >
           <div className="mb-6 text-center">
-            <div className="mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500 text-sm font-bold text-white">
-              GFL
+            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-plum">
+              <CometMark className="h-6 w-8" />
             </div>
-            <h1 className="text-xl font-bold text-white">Admin</h1>
-            <p className="mt-1 text-sm text-surface-400">Enter the admin password. No account needed.</p>
+            <h1 className="text-xl font-bold">Admin</h1>
+            <p className="mt-1 text-sm text-white/60">Enter the admin password. No account needed.</p>
           </div>
           <Input
             label="Password"
@@ -98,12 +100,12 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             autoFocus
             required
           />
-          {error && <p className="mt-3 text-sm text-red-400">{error}</p>}
+          {error && <p className="mt-3 text-sm text-red-300">{error}</p>}
           <Button type="submit" className="mt-5 w-full" loading={submitting}>
             Unlock
           </Button>
-          <p className="mt-4 text-center text-xs text-surface-500">
-            <Link href="/" className="hover:text-surface-300">
+          <p className="mt-4 text-center text-xs text-white/50">
+            <Link href="/" className="hover:text-white">
               Back to site
             </Link>
           </p>
@@ -112,84 +114,118 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     );
   }
 
-  return (
-    <div className="min-h-screen bg-surface-950 flex">
-      {sidebarOpen && (
-        <div
-          className="fixed inset-0 z-40 bg-black/60 backdrop-blur-sm lg:hidden"
-          onClick={() => setSidebarOpen(false)}
-        />
-      )}
-
-      <aside
-        className={cn(
-          "fixed inset-y-0 left-0 z-50 w-64 bg-surface-900 border-r border-surface-800 flex flex-col transition-transform duration-200 ease-in-out",
-          "lg:translate-x-0 lg:static lg:z-auto",
-          sidebarOpen ? "translate-x-0" : "-translate-x-full"
-        )}
-      >
-        <div className="h-16 flex items-center gap-3 px-5 border-b border-surface-800">
-          <div className="h-8 w-8 rounded-lg bg-brand-500 flex items-center justify-center text-white font-bold text-sm">
-            GFL
-          </div>
-          <div>
-            <h1 className="text-sm font-bold text-white">Admin Panel</h1>
-            <p className="text-xs text-surface-500">Password access</p>
-          </div>
-        </div>
-
-        <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
-          {NAV_ITEMS.map((item) => {
-            const isActive =
-              item.href === "/teblad" ? pathname === "/teblad" : (pathname ?? "").startsWith(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setSidebarOpen(false)}
-                className={cn(
-                  "flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors",
-                  isActive
-                    ? "bg-brand-500/15 text-brand-400"
-                    : "text-surface-400 hover:bg-surface-800 hover:text-surface-200"
-                )}
-              >
-                <span className="text-base">{item.icon}</span>
-                {item.label}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="border-t border-surface-800 p-4">
-          <button
-            onClick={handleLock}
-            className="w-full rounded-lg px-3 py-2 text-left text-sm text-red-400 hover:bg-surface-800"
+  const nav = (
+    <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4">
+      {NAV_ITEMS.map((item) => {
+        const isActive =
+          item.href === "/teblad" ? pathname === "/teblad" : (pathname ?? "").startsWith(item.href);
+        return (
+          <Link
+            key={item.href}
+            href={item.href}
+            onClick={() => setSidebarOpen(false)}
+            className={cn(
+              "flex items-center gap-3 rounded-full px-3 py-2.5 text-sm font-semibold transition-colors",
+              isActive ? "bg-brand-400 text-[#111]" : "text-white/75 hover:bg-white/10 hover:text-white"
+            )}
           >
-            Lock admin
-          </button>
-        </div>
-      </aside>
-
-      <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 flex items-center gap-4 px-4 border-b border-surface-800 bg-surface-900/50 backdrop-blur-sm sticky top-0 z-30">
-          <button
-            onClick={() => setSidebarOpen(true)}
-            className="lg:hidden p-2 rounded-lg text-surface-400 hover:bg-surface-800 hover:text-surface-200 transition-colors"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="4" x2="20" y1="12" y2="12" />
-              <line x1="4" x2="20" y1="6" y2="6" />
-              <line x1="4" x2="20" y1="18" y2="18" />
-            </svg>
-          </button>
-          <div className="flex-1" />
-          <Link href="/" className="text-sm text-surface-400 hover:text-surface-200 transition-colors">
-            View Site
+            <span className="text-base">{item.icon}</span>
+            {item.label}
           </Link>
-        </header>
+        );
+      })}
+    </nav>
+  );
 
-        <main className="flex-1 p-4 md:p-6 lg:p-8 overflow-auto">{children}</main>
+  return (
+    <div className="flex min-h-screen flex-col bg-white text-[#111]">
+      <header className="sticky top-0 z-40 bg-white">
+        <div className="flex h-[72px] items-center gap-3 px-4">
+          <button
+            type="button"
+            onClick={() => setSidebarOpen(true)}
+            aria-label="Open menu"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-plum text-white lg:hidden"
+          >
+            <span className="flex flex-col gap-[5px]" aria-hidden="true">
+              <span className="block h-[2px] w-4 rounded-full bg-white" />
+              <span className="block h-[2px] w-4 rounded-full bg-white" />
+              <span className="block h-[2px] w-4 rounded-full bg-white" />
+            </span>
+          </button>
+          <Link href="/teblad" className="leading-[1.05]">
+            <span className="block font-display text-[15px] font-extrabold">Grassroots</span>
+            <span className="block font-display text-[15px] font-extrabold">Fantasy League</span>
+          </Link>
+          <div className="flex-1" />
+          <Link href="/" className="hidden text-sm font-semibold text-plum sm:inline">
+            View site
+          </Link>
+          <span className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-full bg-plum">
+            <img src="/logo.png" alt="" className="h-7 w-7 object-contain" />
+          </span>
+        </div>
+      </header>
+
+      <div className="flex min-h-0 flex-1">
+        <aside className="hidden w-64 shrink-0 flex-col bg-[#111] text-white lg:flex">
+          <div className="px-5 pb-2 pt-4">
+            <p className="text-xs font-semibold uppercase tracking-wider text-white/40">Admin</p>
+          </div>
+          {nav}
+          <div className="border-t border-white/10 p-4">
+            <button
+              type="button"
+              onClick={handleLock}
+              className="w-full rounded-full px-3 py-2 text-left text-sm font-semibold text-red-300 hover:bg-white/10"
+            >
+              Lock admin
+            </button>
+          </div>
+        </aside>
+
+        {sidebarOpen && (
+          <div className="fixed inset-0 z-50 lg:hidden">
+            <button
+              type="button"
+              aria-label="Close menu"
+              className="absolute inset-0 bg-black/40"
+              onClick={() => setSidebarOpen(false)}
+            />
+            <aside className="absolute inset-y-0 left-0 flex w-[min(100%,320px)] flex-col bg-[#111] text-white">
+              <div className="flex h-[72px] items-center justify-between px-4">
+                <span className="font-display text-sm font-extrabold leading-tight">
+                  Grassroots
+                  <br />
+                  Fantasy League
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setSidebarOpen(false)}
+                  aria-label="Close menu"
+                  className="flex h-10 w-10 items-center justify-center rounded-full bg-white/10"
+                >
+                  <X className="h-5 w-5" />
+                </button>
+              </div>
+              {nav}
+              <div className="border-t border-white/10 p-4">
+                <button
+                  type="button"
+                  onClick={handleLock}
+                  className="w-full rounded-full px-3 py-2 text-left text-sm font-semibold text-red-300 hover:bg-white/10"
+                >
+                  Lock admin
+                </button>
+                <Link href="/" className="mt-2 block px-3 text-sm text-white/70" onClick={() => setSidebarOpen(false)}>
+                  View site
+                </Link>
+              </div>
+            </aside>
+          </div>
+        )}
+
+        <main className="min-w-0 flex-1 overflow-auto p-4 md:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );

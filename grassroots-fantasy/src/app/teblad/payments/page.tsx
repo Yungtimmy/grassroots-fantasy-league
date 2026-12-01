@@ -69,7 +69,7 @@ export default function PaymentsPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-white">Payments</h1>
+        <h1 className="text-2xl font-bold text-[#111]">Payments</h1>
         <p className="text-surface-400 mt-1">View and manage payment transactions</p>
       </div>
 

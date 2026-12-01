@@ -44,7 +44,7 @@ export default function SharedSquadPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center bg-white text-[#111]">
         <div className="h-8 w-8 animate-spin rounded-full border-2 border-[#C6FF33] border-t-transparent" />
       </div>
     );
@@ -52,10 +52,10 @@ export default function SharedSquadPage() {
 
   if (error || !data) {
     return (
-      <div className="min-h-screen bg-black flex items-center justify-center px-4">
+      <div className="flex min-h-screen items-center justify-center bg-white px-4 text-[#111]">
         <div className="text-center">
-          <p className="text-gray-400 mb-4">{error || "Squad not found"}</p>
-          <Link href="/" className="text-sm text-[#C6FF33] hover:underline">Go to Grassroots Fantasy</Link>
+          <p className="mb-4 text-[#111]/60">{error || "Squad not found"}</p>
+          <Link href="/" className="text-sm font-semibold text-plum hover:underline">Go to Grassroots Fantasy</Link>
         </div>
       </div>
     );
@@ -77,13 +77,13 @@ export default function SharedSquadPage() {
   const starterGroups = groupByPosition(starters);
 
   return (
-    <div className="min-h-screen bg-black">
+    <div className="min-h-screen bg-white text-[#111]">
       {/* Header */}
-      <div className="border-b border-white/10 bg-black/80 backdrop-blur-xl">
+      <div className="border-b border-black/5 bg-white">
         <div className="mx-auto flex h-14 max-w-lg items-center justify-between px-4">
           <div className="flex items-center gap-2">
             <img src="/logo.png" alt="GFL" className="h-6 w-6 object-contain" />
-            <span className="font-display text-sm font-bold text-white">Grassroots Fantasy</span>
+            <span className="font-display text-sm font-bold text-[#111]">Grassroots Fantasy</span>
           </div>
         </div>
       </div>
@@ -91,10 +91,10 @@ export default function SharedSquadPage() {
       <div className="mx-auto max-w-lg px-4 py-6">
         {/* User Info */}
         <div className="mb-6 text-center">
-          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#C6FF33]/20 text-[#C6FF33] text-xl font-bold">
+          <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-plum text-xl font-bold text-white">
             {data.userName.charAt(0)}
           </div>
-          <h1 className="font-display text-xl font-bold text-white">{data.teamName}</h1>
+          <h1 className="font-display text-xl font-bold text-[#111]">{data.teamName}</h1>
           <p className="text-sm text-gray-400">
             {data.userName} {data.username && <span className="text-gray-600">@{data.username}</span>}
           </p>
@@ -103,12 +103,12 @@ export default function SharedSquadPage() {
             <span className="h-1 w-1 rounded-full bg-gray-700" />
             <span>{data.formation}</span>
             <span className="h-1 w-1 rounded-full bg-gray-700" />
-            <span className="text-[#C6FF33] font-semibold">{data.totalPoints} pts</span>
+            <span className="font-semibold text-plum">{data.totalPoints} pts</span>
           </div>
         </div>
 
         {/* Pitch */}
-        <div className="relative rounded-2xl border border-white/10 bg-gradient-to-b from-green-900/30 to-green-950/20 p-4 overflow-hidden">
+        <div className="relative overflow-hidden rounded-[24px] bg-gradient-to-b from-[#1f8a42] to-[#0f5c2c] p-4">
           {/* Pitch lines */}
           <div className="absolute inset-0 opacity-10">
             <div className="absolute top-1/2 left-0 right-0 h-px bg-white" />
@@ -157,7 +157,7 @@ export default function SharedSquadPage() {
           <p className="mb-2 text-[10px] uppercase text-gray-500 font-medium">Substitutes</p>
           <div className="grid grid-cols-5 gap-2">
             {subs.map((p) => (
-              <div key={p.name} className="flex flex-col items-center rounded-xl border border-white/10 bg-white/5 p-2">
+              <div key={p.name} className="flex flex-col items-center rounded-2xl bg-[#111] p-2 text-white">
                 <div className="relative h-8 w-8 rounded-full bg-white/10 flex items-center justify-center overflow-hidden">
                   <span className="absolute inset-0 flex items-center justify-center text-xs font-bold text-white z-0">{p.name.charAt(0)}</span>
                   <img

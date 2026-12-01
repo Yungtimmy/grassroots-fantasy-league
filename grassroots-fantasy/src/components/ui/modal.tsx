@@ -64,7 +64,7 @@ function Modal({
         aria-label={title}
         className={cn(
           "relative z-10 w-full mx-4",
-          "bg-surface-800 border border-surface-700/60 rounded-2xl shadow-2xl shadow-black/40",
+          "bg-[#111] border border-white/10 text-white rounded-[24px] shadow-2xl shadow-black/40",
           "animate-slide-up",
           sizeClasses[size],
           className
@@ -74,7 +74,7 @@ function Modal({
         {(title || description) && (
           <div className="px-6 pt-6 pb-0">
             {title && (
-              <h2 className="text-lg font-semibold text-surface-100">
+              <h2 className="text-lg font-semibold text-white">
                 {title}
               </h2>
             )}

@@ -379,7 +379,7 @@ export default function MatchesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-bold text-white">Fixtures</h1>
+          <h1 className="text-2xl font-bold text-[#111]">Fixtures</h1>
           <p className="text-surface-400 mt-1">
             Manually enter gameweek, club vs club, date and time. These show on the Fixtures page.
           </p>

@@ -103,7 +103,7 @@ export default function TeamPage() {
         <h1 className="text-3xl font-bold">Your Team</h1>
         <Link
           href="/squad"
-          className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-600 transition-colors"
+          className="inline-flex items-center gap-2 rounded-full bg-brand-400 px-4 py-2 text-sm font-semibold text-[#111] hover:bg-brand-300 transition-colors"
         >
           <svg className="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" /></svg>
           Edit Team
@@ -121,18 +121,18 @@ export default function TeamPage() {
           <div className="h-8 w-8 animate-spin rounded-full border-2 border-brand-500 border-t-transparent" />
         </div>
       ) : !team || team.players.length === 0 ? (
-        <div className="rounded-xl bg-surface-900 border border-surface-800 p-12 text-center">
+        <div className="rounded-[24px] bg-[#111] p-12 text-center text-white">
           <p className="text-surface-400 text-lg mb-4">You haven&apos;t created your team yet.</p>
           <Link
             href="/squad"
-            className="inline-flex items-center gap-2 rounded-lg bg-brand-500 px-6 py-2.5 text-sm font-semibold text-white hover:bg-brand-600 transition-colors"
+            className="inline-flex items-center gap-2 rounded-full bg-brand-400 px-6 py-2.5 text-sm font-semibold text-[#111] hover:bg-brand-300 transition-colors"
           >
             Build Your Team
           </Link>
         </div>
       ) : (
         <>
-          <div className="rounded-xl bg-surface-900 border border-surface-800 p-4 mb-6">
+          <div className="mb-6 rounded-[24px] bg-[#111] p-4 text-white">
             <div className="flex items-center justify-between">
               <span className="text-sm text-surface-400">Formation</span>
               <span className="font-mono text-lg font-bold text-brand-400">{formation}</span>
@@ -143,7 +143,7 @@ export default function TeamPage() {
             </div>
           </div>
 
-          <div className="rounded-xl bg-green-900/20 border border-green-500/20 p-6 relative overflow-hidden">
+          <div className="relative overflow-hidden rounded-[24px] border border-[#157a3a]/30 bg-[#e7f8c4] p-6 text-[#111]">
             <div className="absolute inset-0 opacity-5">
               <div className="absolute inset-0" style={{
                 backgroundImage: "repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(255,255,255,0.1) 40px, rgba(255,255,255,0.1) 41px)"
@@ -193,7 +193,7 @@ export default function TeamPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl bg-surface-900 border border-surface-800 overflow-hidden">
+          <div className="mt-6 overflow-hidden rounded-[24px] bg-[#111] text-white">
             <div className="px-6 py-3 bg-surface-800/50 border-b border-surface-800">
               <h3 className="text-sm font-semibold">Full Squad</h3>
             </div>
